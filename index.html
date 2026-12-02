@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Tamsoult — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1f44;--muted:#52648a;--blue:#1d5fe0;--deep:#0b3b91;--sky:#eaf2ff;--line:#dbe6f8;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+[dir=rtl] body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.85}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.35}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;height:68px}
+.brand{font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:15px}
+.brand i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+nav{display:flex;gap:22px;margin-inline-start:auto;font-size:14px;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--blue)}
+.lang{display:flex;background:var(--sky);border-radius:99px;padding:3px;margin-inline-start:auto}
+nav+.lang{margin-inline-start:0}
+.lang button{border:0;background:none;font:600 13px inherit;font-family:inherit;color:var(--muted);padding:6px 11px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(29,95,224,.18)}
+.hero{background:radial-gradient(900px 500px at 85% 0,#d6e6ff,transparent 70%),linear-gradient(#f5f9ff,#fff);padding:72px 0 64px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--blue)}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.1;letter-spacing:-.025em;margin:18px 0}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:18px;color:var(--muted);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:700;font-size:15px;border:1px solid var(--line);background:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(29,95,224,.3)}
+.stack{position:relative;aspect-ratio:1/1}
+.stack img{position:absolute;border-radius:18px;box-shadow:0 24px 50px rgba(11,59,145,.2);width:56%;border:5px solid #fff}
+.stack img:nth-child(1){left:0;top:12%;transform:rotate(-6deg)}
+.stack img:nth-child(2){right:0;top:0;transform:rotate(5deg)}
+.stack img:nth-child(3){left:23%;bottom:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-26px;position:relative}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(11,59,145,.07)}
+.facts b{display:block;font-size:26px;color:var(--blue)}
+.facts span{font-size:13.5px;color:var(--muted)}
+section{padding:84px 0 0;scroll-margin-top:60px}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:22px;padding:26px;background:#fff}
+.card h3{font-size:19px;margin-bottom:8px;line-height:1.35}
+.card p{color:var(--muted);font-size:15px}
+.card .n{width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:18px}
+.card.hi{background:linear-gradient(140deg,var(--blue),var(--deep));color:#fff;border:0}
+.card.hi p{color:#dbe8ff}.card.hi .n{background:rgba(255,255,255,.18);color:#fff}
+.project{border:1px solid var(--line);border-radius:28px;padding:28px;margin-bottom:28px;background:linear-gradient(#f8fbff,#fff)}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:8px}
+.phead h3{font-size:26px;letter-spacing:-.01em}
+.status{font-size:12.5px;font-weight:700;background:var(--sky);color:var(--deep);border-radius:99px;padding:4px 12px}
+.project>p{color:var(--muted);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chips span{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font-weight:600}
+.screens{display:grid;grid-template-columns:3.4fr 1fr;gap:16px;align-items:stretch}
+.screens button{height:100%;min-height:0}
+.screens img{width:100%;height:100%;object-fit:cover;object-position:top}
+.screens button:first-child{aspect-ratio:16/10}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 6px;min-width:0}
+.rail button{flex:0 0 auto;scroll-snap-align:start;width:220px}
+.rail.photo button{width:300px;aspect-ratio:3/2}
+.rail.sq button{width:190px;aspect-ratio:1}
+.rail img{width:100%;height:100%;object-fit:cover}
+button.z{border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;background:#fff;cursor:zoom-in;display:block}
+.label{font-size:13px;font-weight:700;color:var(--blue);margin-top:18px}
+.more{display:inline-block;margin-top:14px;font-weight:700;color:var(--blue);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps div{border-top:3px solid var(--blue);padding-top:16px}
+.steps h3{font-size:17px}.steps p{color:var(--muted);font-size:14.5px}
+.contact{margin-top:90px;background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;border-radius:30px;padding:52px 40px;text-align:center}
+.contact p{color:#dbe8ff;max-width:540px;margin:0 auto}
+.contact .btns{justify-content:center}
+.contact .btn{color:var(--ink)}
+.coords{margin-top:24px;font-size:14px;color:#dbe8ff;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px}
+.coords bdi{direction:ltr;user-select:all}
+footer{padding:32px 0;text-align:center;font-size:13px;color:var(--muted)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(6,20,48,.93);display:none;align-items:center;justify-content:center;padding:54px 16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+#lb button{position:absolute;border:0;background:#fff;color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
+#x{top:12px;right:14px}#prev{left:10px;bottom:10px}#next{right:10px;bottom:10px}
+:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+@media(max-width:860px){
+nav{display:none}nav+.lang{margin-inline-start:auto}
+.brand span{display:none}
+.hero{padding-top:44px}.hero .w{grid-template-columns:1fr}
+.facts{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+.project{padding:18px;border-radius:22px}
+.screens{grid-template-columns:3fr 1fr;gap:8px}
+.contact{padding:38px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* motion */
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3aa8f0,var(--blue),#6c4cf1);z-index:60}
+[dir=rtl] .bar{transform-origin:100% 50%}
+header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px rgba(11,59,145,.1)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#f3f8ff,#fff)}
+.hero .w{position:relative}
+.orb{position:absolute;border-radius:50%;pointer-events:none;width:620px;height:620px;background:radial-gradient(circle,rgba(58,168,240,.34),transparent 65%);}
+.orb.a{top:-240px;right:-120px}.orb.b{bottom:0;left:-300px;background:radial-gradient(circle,rgba(108,76,241,.2),transparent 65%)}
+@keyframes drift{to{transform:translate3d(-60px,50px,0) scale(1.12)}}
+.tag{font-size:15px;padding:8px 18px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 22px rgba(29,95,224,.12)}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:#3aa8f0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(58,168,240,.55)}100%{box-shadow:0 0 0 11px rgba(58,168,240,0)}}
+h1 em{background:linear-gradient(90deg,var(--blue),#3aa8f0,#6c4cf1,var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shine{to{background-position:-300% 0}}
+.hero .w>div:first-child>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .w>div:first-child>:nth-child(2){animation-delay:.08s}.hero .w>div:first-child>:nth-child(3){animation-delay:.16s}.hero .w>div:first-child>:nth-child(4){animation-delay:.24s}.hero .w>div:first-child>:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.stack{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.stack img{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+.stack img:nth-child(2){animation-delay:.1s}.stack img:nth-child(3){animation-delay:.2s}
+@keyframes in{from{opacity:0;scale:.86;translate:0 40px}}
+@keyframes float{to{translate:0 -14px}}
+.strip{direction:ltr;overflow:hidden;padding:56px 0 0}
+.track{display:flex;width:max-content;animation:slide 55s linear infinite;will-change:transform}
+.strip.off .track{animation-play-state:paused}
+.track img{width:170px;height:212px;object-fit:cover;border-radius:16px;margin-right:16px;border:1px solid var(--line)}
+.strip:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .45s ease,transform .45s ease-out;transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .card.rv.in{transition:transform .35s,box-shadow .35s,opacity .7s}
+.card:hover,.js .card.rv.in:hover{transform:translateY(-7px);box-shadow:0 22px 44px rgba(11,59,145,.14)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:99px;padding:11px 20px;font:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;transition:background .3s,color .3s,transform .2s,box-shadow .3s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(29,95,224,.3)}
+button.z img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}button.z:hover img{transform:scale(1.045)}
+#lb.on{animation:fade .25s both}#lb img{animation:zoom .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fade{from{opacity:0}}@keyframes zoom{from{opacity:0;transform:scale(.94)}}
+@media(hover:none){button.z:hover img{transform:none}}
+@media(max-width:860px){.track img{width:128px;height:160px;margin-right:10px}.strip{padding-top:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.strip{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="w">
+<a class="brand" href="#top"><img src="img/logo.webp" alt="mo." width="38" height="38" style="width:38px;height:38px;border-radius:11px;flex:none"><span>Mohamed Tamsoult</span></a>
+<nav><a href="#services" data-t="n1"></a><a href="#work" data-t="n2"></a><a href="#process" data-t="n3"></a><a href="#contact" data-t="n4"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ar">ع</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero"><i class="orb a"></i><i class="orb b"></i><div class="w">
+<div>
+<span class="tag" data-t="tag"></span>
+<h1 data-t="h1"></h1>
+<p class="lead" data-t="lead"></p>
+<div style="display:inline-block;margin:14px 0 0;padding:10px 18px;border-radius:999px;background:#e8f4fd;border:1px solid #b9defa;color:#0b3a78;font-weight:800;font-size:18px" data-t="price"></div>
+<div class="btns"><a class="btn p" href="https://wa.me/212633116189" target="_blank" rel="noopener" data-t="cta"></a><a class="btn" href="#work" data-t="see"></a></div>
+</div>
+<div class="stack" aria-hidden="true"><img src="img/t/ez-1.webp" alt=""><img src="img/t/em-1.webp" alt=""><img src="img/t/mds-1.webp" alt=""></div>
+</div></div>
+
+<div class="w"><div class="facts">
+<div><b data-t="f1"></b><span data-t="f1s"></span></div>
+<div><b data-t="f2"></b><span data-t="f2s"></span></div>
+<div><b>∞</b><span data-t="f3s"></span></div>
+<div><b data-t="f4"></b><span data-t="f4s"></span></div>
+</div></div>
+
+<div class="strip" aria-hidden="true"><div class="track"><img src="img/t/ez-9.webp" alt="" width="440" height="550"><img src="img/t/em-2.webp" alt="" width="440" height="550"><img src="img/t/molp-1.webp" alt="" width="440" height="550"><img src="img/t/mds-2.webp" alt="" width="440" height="550"><img src="img/t/casep-1.webp" alt="" width="440" height="550"><img src="img/t/ez-12.webp" alt="" width="440" height="550"><img src="img/t/em-4.webp" alt="" width="440" height="550"><img src="img/t/molp-4.webp" alt="" width="440" height="550"><img src="img/t/mds-17.webp" alt="" width="440" height="550"><img src="img/t/casep-3.webp" alt="" width="440" height="550"><img src="img/t/ez-9.webp" alt="" width="440" height="550"><img src="img/t/em-2.webp" alt="" width="440" height="550"><img src="img/t/molp-1.webp" alt="" width="440" height="550"><img src="img/t/mds-2.webp" alt="" width="440" height="550"><img src="img/t/casep-1.webp" alt="" width="440" height="550"><img src="img/t/ez-12.webp" alt="" width="440" height="550"><img src="img/t/em-4.webp" alt="" width="440" height="550"><img src="img/t/molp-4.webp" alt="" width="440" height="550"><img src="img/t/mds-17.webp" alt="" width="440" height="550"><img src="img/t/casep-3.webp" alt="" width="440" height="550"></div></div>
+
+<section id="services"><div class="w">
+<h2 data-t="sH"></h2><p class="sub" data-t="sP"></p>
+<div class="grid">
+<div class="card hi"><div class="n">1</div><h3 data-t="s1"></h3><p data-t="s1p"></p></div>
+<div class="card"><div class="n">2</div><h3 data-t="s2"></h3><p data-t="s2p"></p></div>
+<div class="card"><div class="n">3</div><h3 data-t="s3"></h3><p data-t="s3p"></p></div>
+<div class="card"><div class="n">4</div><h3 data-t="s4"></h3><p data-t="s4p"></p></div>
+<div class="card"><div class="n">5</div><h3 data-t="s5"></h3><p data-t="s5p"></p></div>
+<div class="card"><div class="n">6</div><h3 data-t="s6"></h3><p data-t="s6p"></p></div>
+</div></div></section>
+
+<section id="work"><div class="w">
+<h2 data-t="wH"></h2><p class="sub" data-t="wP"></p>
+
+<article class="project">
+<div class="phead"><h3><bdi>EZ PRO GYM</bdi></h3><span class="status" data-t="stProp"></span></div>
+<p data-t="ez"></p>
+<div class="chips"><span data-t="cSite"></span><span data-t="cBrand"></span><span data-t="cPosts"></span><span data-t="cVideo"></span></div>
+<div class="screens" data-g><button class="z"><img src="img/ez-d.webp" alt="EZ PRO GYM website"></button><button class="z"><img src="img/ez-m.webp" alt="EZ PRO GYM mobile"></button></div>
+<div class="label" data-t="lPosts"></div>
+<div class="rail" data-g data-p="ez" data-n="15"></div>
+</article>
+
+<article class="project">
+<div class="phead"><h3><bdi>El Maestro Pizza</bdi></h3><span class="status" data-t="stConcept"></span></div>
+<p data-t="em"></p>
+<div class="chips"><span data-t="cSite"></span><span data-t="cWa"></span><span data-t="cPosts"></span></div>
+<div class="screens" data-g><button class="z"><img src="img/em-d.webp" alt="El Maestro website" loading="lazy"></button><button class="z"><img src="img/em-m.webp" alt="El Maestro mobile" loading="lazy"></button></div>
+<div class="label" data-t="lPosts"></div>
+<div class="rail" data-g data-p="em" data-n="6"></div>
+<a class="more" href="https://elmaestropizza.netlify.app/" target="_blank" rel="noopener" data-t="visit"></a>
+</article>
+
+<article class="project">
+<div class="phead"><h3><bdi>Mol L7wayej</bdi></h3><span class="status" data-t="stFree"></span></div>
+<p data-t="l7"></p>
+<div class="chips"><span data-t="cSite"></span><span data-t="cCat"></span><span data-t="cWa"></span><span data-t="cPosts"></span></div>
+<div class="screens" data-g><button class="z"><img src="img/l7-d.webp" alt="Mol L7wayej website" loading="lazy"></button><button class="z"><img src="img/l7-m.webp" alt="Mol L7wayej mobile" loading="lazy"></button></div>
+<div class="label" data-t="lPosts"></div>
+<div class="rail" data-g data-p="molp" data-n="6"></div>
+</article>
+
+<article class="project">
+<div class="phead"><h3><bdi>Cars For All</bdi></h3><span class="status" data-t="stClient"></span></div>
+<p data-t="cars"></p>
+<div class="chips"><span data-t="cSite"></span><span data-t="cRent"></span><span data-t="cWa"></span><span data-t="cPosts"></span><span data-t="cTheme"></span></div>
+<div class="screens" data-g><button class="z"><img src="img/cars-d.webp" alt="Cars For All website" loading="lazy"></button><button class="z"><img src="img/cars-m.webp" alt="Cars For All mobile" loading="lazy"></button></div>
+<div class="label" data-t="lPosts"></div>
+<div class="rail" data-g data-p="carp" data-n="12"></div>
+</article>
+
+<article class="project">
+<div class="phead"><h3><bdi>mo. case</bdi></h3><span class="status" data-t="stMine"></span></div>
+<p data-t="case"></p>
+<div class="chips"><span data-t="cShop"></span><span data-t="cWa"></span><span data-t="cDel"></span><span data-t="cPosts"></span></div>
+<div class="screens" data-g><button class="z"><img src="img/case-d.webp" alt="mo. case website" loading="lazy"></button><button class="z"><img src="img/case-m.webp" alt="mo. case mobile" loading="lazy"></button></div>
+<div class="label" data-t="lPosts"></div>
+<div class="rail" data-g data-p="casep" data-n="3"></div>
+</article>
+
+<article class="project">
+<div class="phead"><h3><bdi>Moroccan Digital Solutions</bdi></h3><span class="status" data-t="stBrand"></span></div>
+<p data-t="mds"></p>
+<div class="chips"><span data-t="cBrand"></span><span data-t="cSite"></span><span data-t="cTheme"></span><span data-t="cPosts"></span></div>
+<div class="label" data-t="lPosts"></div>
+<div class="rail" data-g data-p="mds" data-n="26"></div>
+<a class="more" href="https://moroccandigitalsolutions.com/" target="_blank" rel="noopener" data-t="visit"></a>
+</article>
+</div></section>
+
+<section id="process"><div class="w">
+<h2 data-t="pH"></h2><p class="sub" data-t="pP"></p>
+<div class="steps">
+<div><h3 data-t="p1"></h3><p data-t="p1p"></p></div>
+<div><h3 data-t="p2"></h3><p data-t="p2p"></p></div>
+<div><h3 data-t="p3"></h3><p data-t="p3p"></p></div>
+<div><h3 data-t="p4"></h3><p data-t="p4p"></p></div>
+</div></div></section>
+
+<div class="w" id="contact"><div class="contact">
+<h2 data-t="kH"></h2><p data-t="kP"></p>
+<div class="btns"><a class="btn" href="https://wa.me/212633116189" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="mailto:Moroccandigitalsolutions@gmail.com">Email</a><a class="btn" href="https://instagram.com/moroccandigitalsolutions1" target="_blank" rel="noopener">Instagram</a></div>
+<div class="coords"><bdi>+212 633 116 189</bdi><bdi>Moroccandigitalsolutions@gmail.com</bdi><bdi>@moroccandigitalsolutions1</bdi></div>
+</div></div>
+</main>
+<footer class="w"><bdi dir="ltr">© 2026 Mohamed Tamsoult</bdi></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image"><button id="x" aria-label="Close">×</button><img alt=""><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+
+<script>
+// key: [fr, en, ar]
+const T={
+n1:["Services","Services","الخدمات"],n2:["Projets","Work","الأعمال"],n3:["Méthode","Process","طريقة العمل"],n4:["Contact","Contact","تواصل"],
+tag:["Mohamed Tamsoult · Maroc","Mohamed Tamsoult · Morocco","محمد تمسولت · المغرب"],
+h1:["Votre business mérite une image qui inspire <em>confiance</em>.","Your business deserves an image people <em>trust</em>.","مشروعك يستحق صورة <em>تمنح الثقة</em>."],
+lead:["Freelance digital : sites web, identité de marque, publicité, e-commerce et dropshipping.","Digital freelancer: websites, brand identity, advertising, e-commerce and dropshipping.","مستقل في المجال الرقمي: مواقع إلكترونية، هوية بصرية، إعلانات، تجارة إلكترونية ودروبشيبينغ."],
+cta:["Parlons de votre projet","Let's talk about your project","لنتحدث عن مشروعك"],see:["Voir mes projets","See my work","شاهد أعمالي"],
+f1:["7 ans","7 years","7 سنوات"],f1s:["d'expérience dans le digital","of digital experience","من الخبرة في المجال الرقمي"],
+f2:["30 jours","30 days","30 يومًا"],f2s:["de publicité avec votre site","of advertising with your website","من الإشهار مع موقعك"],
+f3s:["modifications illimitées","unlimited revisions","تعديلات غير محدودة"],
+f4:["3","3","3"],f4s:["langues : arabe, français, anglais","languages: Arabic, French, English","لغات: العربية والفرنسية والإنجليزية"],
+sH:["Ce que je fais pour vous","What I do for you","ماذا أقدم لك"],sP:["Du premier visuel jusqu'au rapport final, un seul interlocuteur.","From the first visual to the final report, one point of contact.","من أول تصميم إلى التقرير النهائي، مع شخص واحد."],
+s1:["Site web + 30 jours de publicité","Website + 30 days of advertising","موقع إلكتروني + 30 يومًا من الإشهار"],s1p:["Un site adapté au téléphone, puis 30 jours de publicité pour le faire connaître.","A mobile-friendly website, then 30 days of advertising to get it seen.","موقع متوافق مع الهاتف، ثم 30 يومًا من الإشهار للتعريف به."],
+s2:["Site ou identité de marque","Website or brand identity","موقع أو هوية بصرية"],s2p:["Dans le style et la forme que vous voulez, avec des modifications illimitées.","In the style and shape you want, with unlimited revisions.","بالأسلوب والشكل الذي تريده، مع تعديلات غير محدودة."],
+s3:["Posts pour toutes les plateformes","Posts for any platform","منشورات لكل المنصات"],s3p:["Instagram, Facebook, TikTok, LinkedIn ou autre : des visuels au bon format.","Instagram, Facebook, TikTok, LinkedIn or any other: visuals in the right format.","إنستغرام أو فيسبوك أو تيك توك أو لينكدإن أو غيرها: تصاميم بالمقاس المناسب."],
+s4:["E-commerce et dropshipping","E-commerce and dropshipping","التجارة الإلكترونية والدروبشيبينغ"],s4p:["Boutique en ligne, fiches produits et commande simple.","Online store, product pages and simple ordering.","متجر إلكتروني وصفحات منتجات وطلب سهل."],
+s5:["Publicité digitale","Digital advertising","الإعلانات الرقمية"],s5p:["Visuels, vidéos et campagnes pour toucher les bons clients.","Visuals, videos and campaigns to reach the right customers.","تصاميم وفيديوهات وحملات للوصول إلى الزبائن المناسبين."],
+s6:["Rapport de travail","Work report","تقرير العمل"],s6p:["Un rapport clair sur ce qui a été fait, ou le livrable que vous demandez.","A clear report of what was done, or whatever deliverable you ask for.","تقرير واضح بما تم إنجازه، أو أي وثيقة تطلبها."],
+wH:["Mes projets","My work","أعمالي"],wP:["Touchez une image pour l'agrandir.","Tap any image to enlarge it.","اضغط على أي صورة لتكبيرها."],
+stProp:["Proposition créative","Creative proposal","مقترح إبداعي"],stConcept:["Concept","Concept","تصور مقترح"],stClient:["Projet client","Client project","مشروع لعميل"],cRent:["Formulaire de location","Rental form","نموذج الحجز"],cars:["Agence de location de voitures à Agadir et Ouled Teima, livraison partout au Maroc : site animé style liquid glass, formulaire de réservation et contact WhatsApp, en 3 langues.","A car rental agency in Agadir and Ouled Teima, delivering across Morocco: an animated liquid-glass website with a booking form and WhatsApp contact, in 3 languages.","وكالة لكراء السيارات في أكادير وأولاد تايمة مع التوصيل إلى كل المغرب: موقع متحرك بأسلوب الزجاج السائل، نموذج حجز وتواصل عبر واتساب، بثلاث لغات."],stFree:["Réalisé gratuitement","Done free of charge","أُنجز مجانًا"],stMine:["Mon projet","My own project","مشروعي الخاص"],stBrand:["Ma marque","My own brand","علامتي الخاصة"],
+ez:["Salle de sport pour hommes à Ouled Teima : identité visuelle, site web, posts pour les réseaux et vidéo promo.","A men's gym in Ouled Teima: visual identity, website, social posts and a promo video.","قاعة رياضية للرجال بأولاد تايمة: هوية بصرية وموقع ومنشورات وفيديو ترويجي."],
+em:["Pizzeria à Ouled Teima : site web avec menu et commande sur WhatsApp, et 6 posts Instagram.","A pizzeria in Ouled Teima: a website with menu and WhatsApp ordering, plus 6 Instagram posts.","مطعم بيتزا بأولاد تايمة: موقع مع قائمة الطعام والطلب عبر واتساب، و6 منشورات إنستغرام."],
+l7:["Vêtements et chaussures pour enfants de 2 à 15 ans à Ouled Teima : site avec catalogue et commande sur WhatsApp.","Clothes and shoes for children aged 2 to 15 in Ouled Teima: a website with catalogue and WhatsApp ordering.","ملابس وأحذية للأطفال من سنتين إلى 15 سنة بأولاد تايمة: موقع مع كتالوغ وطلب عبر واتساب."],
+case:["Boutique en ligne de coques iPhone à Ouled Teima : commande sur WhatsApp et livraison.","An online iPhone case store in Ouled Teima: WhatsApp ordering and delivery.","متجر إلكتروني لأغطية آيفون بأولاد تايمة: طلب عبر واتساب مع التوصيل."],
+mds:["Identité, site web et contenus pour les réseaux sociaux de ma marque de services digitaux.","Identity, website and social media content for my digital services brand.","الهوية والموقع ومحتوى مواقع التواصل لعلامتي المتخصصة في الخدمات الرقمية."],
+cTheme:["Thème Shopify","Shopify theme","قالب شوبيفاي"],cSite:["Site web","Website","موقع إلكتروني"],cBrand:["Identité de marque","Brand identity","هوية بصرية"],cPosts:["Posts","Social posts","منشورات"],cVideo:["Vidéo promo","Promo video","فيديو ترويجي"],cArt:["Direction artistique","Art direction","توجه فني"],cCat:["Catalogue","Catalogue","كتالوغ"],cWa:["Commande WhatsApp","WhatsApp ordering","الطلب عبر واتساب"],cShop:["Boutique en ligne","Online store","متجر إلكتروني"],cDel:["Livraison","Delivery","التوصيل"],
+price:["Tarifs à partir de 499 DH","Prices from 499 DH","الأثمنة ابتداءً من 499 درهم"],lPosts:["Posts","Posts","المنشورات"],lPhotos:["Photos de la salle","Gym photos","صور القاعة"],visit:["Visiter le site ↗","Visit the website ↗","زيارة الموقع ↖"],
+pH:["Comment on travaille","How we work","كيف نشتغل"],pP:["Simple et transparent, étape par étape.","Simple and transparent, step by step.","طريقة بسيطة وواضحة، خطوة بخطوة."],
+p1:["1. Écoute","1. Listen","1. الاستماع"],p1p:["Vous expliquez votre activité et ce que vous voulez.","You explain your business and what you want.","تشرح لي نشاطك وما تريده."],
+p2:["2. Proposition","2. Proposal","2. المقترح"],p2p:["Je prépare le style et la structure.","I prepare the style and structure.","أحضّر الأسلوب والبنية."],
+p3:["3. Création","3. Build","3. الإنجاز"],p3p:["On ajuste jusqu'à ce que ça vous plaise.","We refine until you like it.","نعدّل حتى يعجبك العمل."],
+p4:["4. Livraison","4. Delivery","4. التسليم"],p4p:["Mise en ligne, publicité et rapport.","Launch, advertising and report.","النشر والإشهار والتقرير."],
+kH:["Votre projet commence par un message","Your project starts with one message","مشروعك يبدأ برسالة"],
+kP:["Dites-moi ce que vous voulez construire, je vous réponds avec une proposition.","Tell me what you want to build and I'll reply with a proposal.","أخبرني بما تريد إنجازه وسأرد عليك بمقترح."]
+};
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+$('[data-p]').forEach(r=>{for(let i=1;i<=+r.dataset.n;i++)r.insertAdjacentHTML('beforeend',`<button class="z"><img loading="lazy" style="" src="img/t/${r.dataset.p}-${i}.webp" alt="${r.dataset.p} ${i}" ${r.dataset.p==='case'?'width="800" height="800"':'width="900" height="1125"'}></button>`)});
+function setLang(l){
+  const i={fr:0,en:1,ar:2}[l];
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  $('[data-t]').forEach(e=>e.innerHTML=T[e.dataset.t][i]);
+  $('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+const nav=(navigator.language||'').slice(0,2);
+setLang(['fr','en','ar'].includes(saved)?saved:(['en','ar'].includes(nav)?nav:'fr'));
+const lb=document.getElementById('lb'),big=lb.querySelector('img');let set=[],k=0,from;
+const show=n=>{k=(n+set.length)%set.length;big.style.animation='none';void big.offsetWidth;big.style.animation='';big.src=set[k].src.replace('img/t/','img/');big.alt=set[k].alt};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow='';from&&from.focus()};
+$('button.z').forEach(b=>b.onclick=()=>{from=b;set=$('img',b.closest('[data-g]'));show(set.indexOf(b.querySelector('img')));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('x').focus()});
+document.getElementById('x').onclick=close;
+document.getElementById('prev').onclick=()=>show(k-1);
+document.getElementById('next').onclick=()=>show(k+1);
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+// motion
+document.documentElement.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('.rail').forEach(r=>$('button',r).forEach((b,i)=>b.style.setProperty('--i',Math.min(i,6))));
+const rv=$('.facts div,section h2,.sub,.card,.steps div,.contact');
+rv.forEach(e=>{e.classList.add('rv');e.style.setProperty('--d',([...e.parentNode.children].indexOf(e)%4)*.09+'s')});
+const count=el=>{const b=el.querySelector('b'),m=b&&b.textContent.match(/^(\d+)(.*)$/);if(!m||still||+m[1]<5)return;
+  const key=b.dataset.t,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100),i={fr:0,en:1,ar:2}[document.documentElement.lang];
+  b.textContent=k<1?Math.round(m[1]*(1-Math.pow(1-k,3)))+m[2]:T[key][i];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');count(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -60px'});rv.forEach(e=>io.observe(e))}else rv.forEach(e=>e.classList.add('in'));
+const bar=document.querySelector('.bar'),head=document.querySelector('header');
+let max=1,tick=false,sc=false;
+const paint=()=>{tick=false;const y=scrollY;bar.style.transform=`scaleX(${Math.min(1,y/max)})`;if((y>8)!==sc){sc=y>8;head.classList.toggle('sc',sc)}};
+const measure=()=>{max=Math.max(1,document.documentElement.scrollHeight-innerHeight);paint()};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(paint)}},{passive:true});
+addEventListener('resize',measure);if('ResizeObserver' in window)new ResizeObserver(measure).observe(document.body);measure();
+const strip=document.querySelector('.strip');
+if('IntersectionObserver' in window)new IntersectionObserver(e=>strip.classList.toggle('off',!e[0].isIntersecting)).observe(strip);
+$('img').forEach(i=>i.decoding='async');
+let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(k+(d<0?1:-1));sx=null},{passive:true});
+</script>
+</body>
+</html>
